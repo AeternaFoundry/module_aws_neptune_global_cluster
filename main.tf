@@ -8,5 +8,14 @@ resource "aws_neptune_global_cluster" "neptune_global_clusters" {
   region                       = each.value.region
   source_db_cluster_identifier = each.value.source_db_cluster_identifier
   storage_encrypted            = each.value.storage_encrypted
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
